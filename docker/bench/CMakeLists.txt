@@ -1,0 +1,15 @@
+# OSRR replication: standalone benchmark SkiMap vs OctoMap vs PCL kd-tree
+cmake_minimum_required(VERSION 2.8.3)
+project(skimap_bench)
+set(CMAKE_BUILD_TYPE Release)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14 -O3")
+find_package(OpenMP REQUIRED)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${OpenMP_CXX_FLAGS}")
+find_package(octomap REQUIRED)
+find_package(PCL REQUIRED COMPONENTS common kdtree octree)
+find_package(OpenCV REQUIRED COMPONENTS core imgproc highgui imgcodecs)
+include_directories(${SKIMAP_INCLUDE} ${OCTOMAP_INCLUDE_DIRS} ${PCL_INCLUDE_DIRS}
+                    ${OpenCV_INCLUDE_DIRS} /usr/include/eigen3)
+add_definitions(${PCL_DEFINITIONS})
+add_executable(skimap_bench skimap_bench.cpp)
+target_link_libraries(skimap_bench ${OCTOMAP_LIBRARIES} ${PCL_LIBRARIES} ${OpenCV_LIBRARIES})
